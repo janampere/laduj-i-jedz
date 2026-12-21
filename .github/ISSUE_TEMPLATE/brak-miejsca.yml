@@ -1,0 +1,22 @@
+name: Brakuje miejsca
+description: Znasz szybką ładowarkę przy McDonald's, KFC albo Burger King, której nie ma w planerze
+title: "[Brak] "
+labels: ["brakujące miejsce"]
+body:
+  - type: input
+    id: miejsce
+    attributes:
+      label: Gdzie?
+      description: Restauracja, miejscowość, ulica albo droga
+    validations:
+      required: true
+  - type: input
+    id: ladowarka
+    attributes:
+      label: Jaka ładowarka?
+      description: Operator i moc, jeśli wiesz, np. "Orlen Charge 150 kW"
+  - type: textarea
+    id: opis
+    attributes:
+      label: Coś jeszcze?
+      description: Jak daleko od restauracji, od kiedy działa, zdjęcie

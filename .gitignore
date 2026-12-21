@@ -1,0 +1,12 @@
+# dane wejsciowe - pobiera je pobierz.cjs, nie trzymamy w repo
+eipa/
+klucz.txt
+geonames/
+food.json
+roads.json
+*.stare.json
+# pliki robocze
+strona/_og.html
+_t.html
+node_modules/
+.env

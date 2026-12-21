@@ -1,0 +1,5 @@
+{
+  "_opis": "Poprawki z terenu. Kazdy wpis wyklucza ladowarke albo restauracje w promieniu 60 m od podanego punktu. Pole zgloszenie = numer zgloszenia na GitHubie.",
+  "ladowarki": [],
+  "restauracje": []
+}

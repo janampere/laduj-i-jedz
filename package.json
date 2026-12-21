@@ -1,0 +1,11 @@
+{
+  "name": "laduj-i-jedz",
+  "private": true,
+  "description": "Planer trasy elektrykiem: szybkie ladowarki przy McDonald's, KFC i Burger King",
+  "license": "MIT",
+  "scripts": {
+    "pobierz": "node pobierz.cjs",
+    "build": "node drogi.cjs && node miejsca.cjs && node calc.cjs && node lista.cjs && node miejsc.cjs && node live.cjs",
+    "test": "node t3.cjs"
+  }
+}

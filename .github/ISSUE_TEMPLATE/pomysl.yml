@@ -1,0 +1,12 @@
+name: Pomysł
+description: Nowa sieć restauracji, funkcja, inny kraj
+title: "[Pomysł] "
+labels: ["pomysł"]
+body:
+  - type: textarea
+    id: pomysl
+    attributes:
+      label: Co by Ci się przydało?
+      description: Opisz, w jakiej sytuacji na trasie by to pomogło
+    validations:
+      required: true

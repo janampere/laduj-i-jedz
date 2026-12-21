@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Bez konta GitHub
+    url: mailto:hello@amperepoint.com?subject=Planer%20%C5%81aduj%20i%20jedz
+    about: Napisz do nas mailem
+  - name: Otwórz planer
+    url: https://planer.amperepoint.com
+    about: Ładuj i jedz

@@ -1,0 +1,44 @@
+name: Coś się nie zgadza na miejscu
+description: Ładowarka nie działa, restauracja zamknięta, ładowarka dalej niż w planerze
+title: "[Miejsce] "
+labels: ["zgłoszenie z trasy"]
+body:
+  - type: markdown
+    attributes:
+      value: Dzięki, że dajesz znać. Każde zgłoszenie z miejsca poprawia planer dla innych kierowców.
+  - type: input
+    id: miejsce
+    attributes:
+      label: Które miejsce?
+      description: Restauracja i miejscowość albo droga, np. "KFC Stryków, A1/A2". Jeśli kliknąłeś "Zgłoś uwagę" w planerze, to pole jest już wypełnione.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Co się nie zgadza?
+      options:
+        - Ładowarka nie działa / wyłączona
+        - Ładowarki nie ma w tym miejscu
+        - Restauracja zamknięta albo nie istnieje
+        - Ładowarka jest dalej od restauracji niż w planerze
+        - Inna moc albo liczba stanowisk
+        - Dojazd tylko z jednej strony drogi
+        - Inne
+    validations:
+      required: true
+  - type: input
+    id: kiedy
+    attributes:
+      label: Kiedy tam byłeś?
+      placeholder: np. 20.12.2026
+  - type: textarea
+    id: opis
+    attributes:
+      label: Szczegóły
+      description: Co dokładnie widziałeś. Zdjęcie możesz przeciągnąć tutaj.
+  - type: input
+    id: trasa
+    attributes:
+      label: Link z planera (opcjonalnie)
+      description: Adres strony z Twoją trasą
