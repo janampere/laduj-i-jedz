@@ -38,11 +38,12 @@ li>button{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:2px 14p
 li.on{background:var(--pick)}
 .km,.kw{font:600 18px/1.35 "IBM Plex Mono",monospace;white-space:nowrap}.km small,.kw small{font-size:13px;font-weight:500}
 li b{font-size:17px}.d{grid-column:2/-1;color:var(--mute);font-size:15px}
+li a.zg{background:none;color:inherit;font-weight:400;text-decoration:underline;margin-left:4px;padding:0 12px}
 li a{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px 96px;padding:0 16px;background:var(--or);color:#0a0a0a;font-weight:600;text-decoration:none;border-radius:2px}
 .none{padding:20px 0;max-width:46ch}
 footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute);font-size:14px}footer p{margin:0 0 8px;max-width:80ch}footer a{color:inherit}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:20px}.map{position:static}svg{height:330px}}
-@media(max-width:420px){li>button{grid-template-columns:62px minmax(0,1fr) auto;gap:2px 10px;padding-inline:4px}li a{margin-left:76px}.seg span{padding:0 11px}}
+@media(max-width:420px){li>button{grid-template-columns:62px minmax(0,1fr) auto;gap:2px 10px;padding-inline:4px}li a{margin-left:76px}li a.zg{margin:-4px 0 8px 76px;min-height:36px;padding:0}.seg span{padding:0 11px}}
 </style></head><body>
 <header><div class="in">
 <h1>Ładuj i jedz</h1>
@@ -84,7 +85,7 @@ function render(){
  else{$('head').textContent=`Stań po ${Math.round(s.km)} km: ${s.names.join(' i ')}, ${s.kw}\u00a0kW`;
   const k=[0,...cur.map(x=>x.km),rt.km];let g=[0,0,0];for(let i=1;i<k.length;i++)if(k[i]-k[i-1]>g[0])g=[k[i]-k[i-1],k[i-1],k[i]];
   $('sum').textContent=`${rt.km} km, ok. ${Math.floor(rt.min/60)} h ${String(rt.min%60).padStart(2,'0')} min jazdy. Postoje do wyboru: ${cur.length}. Najdłuższy odcinek bez takiego miejsca: ${Math.round(g[0])} km (od ${Math.round(g[1])}. do ${Math.round(g[2])}. km).`}
- $('list').innerHTML=cur.map(x=>`<li class="${x.id===st.sel?'on':''}"><button type="button" data-id="${x.id}" aria-pressed="${x.id===st.sel}"><span class="km">${Math.round(x.km)} <small>km</small></span><b>${esc(x.names.join(' + '))}</b><span class="kw">${esc(x.kw)} <small>kW</small></span><span class="d">${walk(x.d)} min pieszo, ${x.ex?'nadkładasz '+x.ex+' min':'bez nadkładania'}${x.op?', '+esc(x.op):''}</span></button>${x.id===st.sel?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+x.lat},${+x.lon}">Nawiguj do ładowarki</a>`:''}</li>`).join('');
+ const zg=x=>'https://github.com/janampere/laduj-i-jedz/issues/new?template=blad-miejsca.yml&title='+encodeURIComponent('[Miejsce] '+x.names.join(' + '))+'&miejsce='+encodeURIComponent(x.names.join(' + ')+', '+Math.round(x.km)+' km na trasie '+st.from+' - '+st.to+' ('+(+x.lat).toFixed(5)+', '+(+x.lon).toFixed(5)+')')+'&trasa='+encodeURIComponent(location.href);$('list').innerHTML=cur.map(x=>`<li class="${x.id===st.sel?'on':''}"><button type="button" data-id="${x.id}" aria-pressed="${x.id===st.sel}"><span class="km">${Math.round(x.km)} <small>km</small></span><b>${esc(x.names.join(' + '))}</b><span class="kw">${esc(x.kw)} <small>kW</small></span><span class="d">${walk(x.d)} min pieszo, ${x.ex?'nadkładasz '+x.ex+' min':'bez nadkładania'}${x.op?', '+esc(x.op):''}</span></button>${x.id===st.sel?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+x.lat},${+x.lon}">Nawiguj do ładowarki</a><a class="zg" target="_blank" rel="noopener" href="${zg(x)}">Zgłoś uwagę</a>`:''}</li>`).join('');
  draw();save()}
 function draw(){const v=$('map'),W=v.clientWidth,H=v.clientHeight;if(!W||!rt||st.from===st.to){v.innerHTML='';return}
  const k=Math.cos(52*Math.PI/180),xs=rt.g.map(p=>p[1]*k),ys=rt.g.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pad=46;
