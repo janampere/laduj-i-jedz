@@ -54,10 +54,11 @@ async function plan(a,b){const key=a+'|'+b;if(RC.has(key))return RC.get(key);
   q.forEach((x,i)=>{const e=t[i][i]+t[n+i][n+i]-t[i][n+i];if(t[i][i]!=null&&e<=630)s.push([x.p.id,x.km/1000,e])})}
  s.sort((x,y)=>x[1]-y[1]);const z=[g[0]];for(const p of g)if(D(z.at(-1),p)>400)z.push(p);z.push(g.at(-1));
  const res={km:Math.round(r.distance/1000),min:Math.round(r.duration/60),g:z,s};RC.set(key,res);return res}
-async function go(){const me=++run;st.sel=null;rt=null;cur=[];$('from').value=st.from;$('to').value=st.to;$('list').innerHTML='';$('map').innerHTML='';$('head').textContent='Liczę trasę';$('sum').textContent='Sprawdzam, ile nadłożysz na każdym postoju.';
+async function go(){const me=++run;document.body.classList.remove('off');st.sel=null;rt=null;cur=[];$('from').value=st.from;$('to').value=st.to;$('list').innerHTML='';$('map').innerHTML='';$('head').textContent='Liczę trasę';$('sum').textContent='Sprawdzam, ile nadłożysz na każdym postoju.';
  try{const a=await where(st.from),b=await where(st.to);if(D(a,b)<2000){$('head').textContent='Wybierz dwa różne miejsca';$('sum').textContent='';return}
   const r=await plan(a,b);if(me!==run)return;rt=r;try{const u=new URLSearchParams(location.search);u.set('z',st.from);u.set('do',st.to);history.replaceState(null,'','?'+u)}catch{}render()}
- catch(e){if(me!==run)return;const m=String(e.message);if(m.startsWith('brak:')){$('head').textContent='Nie znam miejsca: '+m.slice(5);$('sum').textContent='Popraw nazwę albo wybierz podpowiedź z listy.'}else if(m==='adres'){$('head').textContent='Wyszukiwarka adresów nie odpowiada';$('sum').textContent='Wpisz samą miejscowość, to działa zawsze.'}else{$('head').textContent='Nie udało się policzyć trasy';$('sum').textContent='Serwer map nie odpowiada. Spróbuj ponownie za chwilę.'}}}
+ catch(e){if(me!==run)return;const m=String(e.message);if(!navigator.onLine){document.body.classList.add('off');$('head').textContent='Brak internetu - trasa wymaga połączenia';$('sum').textContent='Gdy sieć wróci, policzymy trasę ponownie.'}else if(m.startsWith('brak:')){$('head').textContent='Nie znam miejsca: '+m.slice(5);$('sum').textContent='Popraw nazwę albo wybierz podpowiedź z listy.'}else if(m==='adres'){$('head').textContent='Wyszukiwarka adresów nie odpowiada';$('sum').textContent='Wpisz samą miejscowość, to działa zawsze.'}else{$('head').textContent='Nie udało się policzyć trasy';$('sum').textContent='Serwer map nie odpowiada. Spróbuj ponownie za chwilę.'}}}
+addEventListener('online',()=>{if(!rt)go()});
 const start=d=>{try{const s=d?.st||JSON.parse(localStorage.getItem('lij3')||'null');if(s)st={...st,...s}}catch{}
  const q=new URLSearchParams(location.search);if(q.get('z'))st.from=q.get('z');if(q.get('do'))st.to=q.get('do');render();go()};
 `);
@@ -123,9 +124,18 @@ label,legend,th{font:500 13px/1.4 "IBM Plex Mono",monospace;text-transform:upper
 #brands input:focus-visible+span{outline:3px solid #1e90ff;outline-offset:2px}
 .sw{width:20px;height:20px;margin:auto}.rl{display:block;flex:none}td{vertical-align:middle}li b{display:flex;gap:12px;align-items:center;min-height:30px}td .rl{display:inline-block;vertical-align:middle;margin-right:12px}td .rl[src*=kfc]{margin-block:5px}
 summary span{font:500 14px "IBM Plex Mono",monospace;color:var(--mute)}li>button{align-items:center}
+@media(max-width:820px){.off .map{display:none}}
 @media(max-width:420px){.mk{margin-bottom:24px}#brands span{padding:0 11px}}
 </style></head>`);
 // getItem zostal podmieniony razem z setItem: sprawdzenie
 rep("</head>",'<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</'+'script><script defer src="/_vercel/insights/script.js"></'+'script></head>');
 rep("a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon.","a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon. Wejścia liczy Vercel Web Analytics, bez cookies i bez śledzenia między dniami.");
-fs.writeFileSync("strona/index.html",h);console.log((h.length/1024|0)+" KB, miejsc "+pl.length);
+// aplikacja (PWA): manifest, ikona iOS i service worker
+rep('<meta name="theme-color" content="#ff4f1f">','<meta name="theme-color" content="#ff4f1f">\n<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/planer-ikona-apple-180.png">');
+rep("</body>","<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e)))</"+"script></body>");
+fs.writeFileSync("strona/index.html",h);
+// nowa zawartosc = nowa nazwa cache, stara jest usuwana przy aktywacji
+const SW=fs.readFileSync("strona/sw.js","utf8"),hash=require("crypto").createHash("sha256").update(h).update(SW.replace(/const V='[^']*'/,""));
+for(const f of JSON.parse(SW.match(/const STATIC=(\[[^\]]*\])/)[1].replace(/'/g,'"')))hash.update(fs.readFileSync("strona"+f));
+fs.writeFileSync("strona/sw.js",SW.replace(/const V='[^']*'/,"const V='"+hash.digest("hex").slice(0,10)+"'"));
+console.log((h.length/1024|0)+" KB, miejsc "+pl.length);
