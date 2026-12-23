@@ -1,0 +1,7 @@
+# W repo trzymamy tylko konfiguracje i teksty. Projekt Androida generuje Bubblewrap.
+*
+!.gitignore
+!README.md
+!twa-manifest.json
+!sklep-play.md
+!polityka-prywatnosci-szkic.md

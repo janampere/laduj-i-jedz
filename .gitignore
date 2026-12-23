@@ -10,3 +10,7 @@ strona/_og.html
 _t.html
 node_modules/
 .env
+
+# klucze podpisu aplikacji nigdy nie trafiaja do repo
+*.keystore
+*.jks
