@@ -1,5 +1,5 @@
 // Service worker planera. Wartosc V wpisuje live.cjs (skrot zawartosci plikow), nie edytuj jej recznie.
-const V='ed92c9893b';
+const V='e75a3bab07';
 const CACHE='planer-'+V;
 // "/" to strona planera: na hostingu /index.html nie istnieje (rewrite z "/")
 const STATIC=['/miejscowosci.js','/logo-biale.png','/logo-bk.svg','/logo-kfc.svg','/logo-mcd.svg','/b35-baner.png','/planer-ikona.png','/planer-ikona-192.png','/planer-ikona-512.png','/planer-ikona-maskable-512.png','/planer-ikona-apple-180.png','/manifest.webmanifest'];

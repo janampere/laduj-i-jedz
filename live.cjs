@@ -128,8 +128,8 @@ summary span{font:500 14px "IBM Plex Mono",monospace;color:var(--mute)}li>button
 @media(max-width:420px){.mk{margin-bottom:24px}#brands span{padding:0 11px}}
 </style></head>`);
 // getItem zostal podmieniony razem z setItem: sprawdzenie
-rep("</head>",'<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</'+'script><script defer src="/_vercel/insights/script.js"></'+'script></head>');
-rep("a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon.","a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon. Wejścia liczy Vercel Web Analytics, bez cookies i bez śledzenia między dniami.");
+rep("</head>",'<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va(\'beforeSend\',e=>{try{const u=new URL(e.url);u.searchParams.delete(\'z\');u.searchParams.delete(\'do\');return {...e,url:u.toString()}}catch{return null}})</'+'script><script defer src="/_vercel/insights/script.js"></'+'script></head>');
+rep("a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon.","a wpisane adresy z ulicą do wyszukiwarki Nominatim (OpenStreetMap) lub Photon. Wejścia liczy Vercel Web Analytics, bez cookies i bez śledzenia między dniami; wpisane miejsca startu i celu nie trafiają do statystyk.");
 // aplikacja (PWA): manifest, ikona iOS i service worker
 rep('<meta name="theme-color" content="#ff4f1f">','<meta name="theme-color" content="#ff4f1f">\n<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/planer-ikona-apple-180.png">');
 rep("</body>","<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('sw',e)))</"+"script></body>");
