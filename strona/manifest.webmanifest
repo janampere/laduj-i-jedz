@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Ładuj i jedz - planer trasy elektrykiem",
+  "short_name": "Ładuj i jedz",
+  "description": "Szybkie ładowarki przy McDonald's, KFC i Burger King na trasie przez Polskę.",
+  "lang": "pl",
+  "dir": "ltr",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#FF4F1F",
+  "background_color": "#FFFFFF",
+  "categories": ["navigation", "travel"],
+  "icons": [
+    { "src": "/planer-ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/planer-ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/planer-ikona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
